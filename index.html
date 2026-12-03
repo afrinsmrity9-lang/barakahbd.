@@ -1,0 +1,2627 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Barakah BD | Technology With Barakah</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Space Grotesk & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            monoTech: ['Space Grotesk', 'monospace'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121215',
+            gold: {
+              300: '#F7E5A3',
+              400: '#E5C365',
+              500: '#D4AF37',
+              600: '#B38D20',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --glaze-speed: 2.6s;
+      --reveal-speed: 0.6s;
+      --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Ultra-Wide 1680px Flagship Container */
+    .ultra-wrap {
+      width: 100%;
+      max-width: 1680px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1rem, 2.5vw, 2.75rem);
+      padding-right: clamp(1rem, 2.5vw, 2.75rem);
+    }
+
+    /* Theme Modes */
+    body[data-theme="bw-split"] {
+      background-color: #FFFFFF;
+      color: #09090B;
+    }
+    body[data-theme="obsidian-dark"] {
+      background-color: #09090B;
+      color: #FAFAFA;
+    }
+    body[data-theme="crisp-white"] {
+      background-color: #FAFAFA;
+      color: #09090B;
+    }
+
+    .text-gold-grad {
+      background: linear-gradient(135deg, #FBF0C4 0%, #D4AF37 52%, #9E7B16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-gold-grad {
+      background: linear-gradient(135deg, #F4D880 0%, #D4AF37 55%, #AA841A 100%);
+    }
+
+    /* ===================================================================== */
+    /* 1. GLAZE LIGHT-SWEEP SHIMMER ANIMATION ON PRIMARY & ORDER BUTTONS     */
+    /* ===================================================================== */
+    @keyframes glazeLightSweep {
+      0% { left: -120%; }
+      45%, 100% { left: 150%; }
+    }
+
+    @keyframes glazePulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+
+    .glazed-cta {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    body:not([data-glaze="off"]) .glazed-cta::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -120%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.12) 30%,
+        rgba(255, 255, 255, 0.62) 50%,
+        rgba(255, 255, 255, 0.12) 70%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      animation: glazeLightSweep var(--glaze-speed) infinite cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    body[data-glaze="pulse"] .glazed-cta {
+      animation: glazePulseGlow 2.2s infinite;
+    }
+
+    /* ===================================================================== */
+    /* 2. CONFIGURABLE SCROLL REVEAL & CARD HOVER ANIMATIONS                 */
+    /* ===================================================================== */
+    .reveal-node {
+      opacity: 0;
+      transition: opacity var(--reveal-speed) var(--reveal-ease),
+                  transform var(--reveal-speed) var(--reveal-ease);
+      will-change: transform, opacity;
+    }
+
+    body[data-reveal="glide"] .reveal-node {
+      transform: translateY(28px);
+    }
+    body[data-reveal="spring"] .reveal-node {
+      transform: scale(0.92) translateY(18px);
+      --reveal-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    body[data-reveal="slide-x"] .reveal-node {
+      transform: translateX(-28px);
+    }
+    body[data-reveal="instant"] .reveal-node {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Product Cards Adaptive Surface */
+    .product-surface {
+      transition: transform 0.35s var(--reveal-ease),
+                  box-shadow 0.35s var(--reveal-ease),
+                  border-color 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    body[data-theme="obsidian-dark"] .product-surface {
+      background-color: #121215;
+      border: 1px solid #27272A;
+      color: #FAFAFA;
+    }
+
+    body:not([data-theme="obsidian-dark"]) .product-surface {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      color: #09090B;
+    }
+
+    body[data-card-hover="zoom"] .product-surface:hover {
+      transform: translateY(-7px);
+      border-color: #D4AF37;
+      box-shadow: 0 26px 50px -16px rgba(0, 0, 0, 0.22);
+    }
+
+    body[data-card-hover="tilt"] .product-surface:hover {
+      border-color: #D4AF37;
+      box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.26);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #121215; }
+    ::-webkit-scrollbar-thumb { background: #52525B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+    /* 80mm Thermal Receipt Print Mode */
+    @media print {
+      body * { visibility: hidden !important; }
+      #thermalReceiptArea, #thermalReceiptArea * { visibility: visible !important; }
+      #thermalReceiptArea {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80mm;
+        max-width: 100%;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 10px;
+        font-size: 11px;
+        z-index: 99999;
+      }
+    }
+  </style>
+</head>
+<body
+  data-theme="bw-split"
+  data-glaze="pulse"
+  data-reveal="glide"
+  data-card-hover="tilt"
+  class="antialiased selection:bg-gold-500 selection:text-obsidian"
+>
+
+  <!-- ===================================================================== -->
+  <!-- 1. EXECUTIVE MONOCHROME ANNOUNCEMENT BAR                              -->
+  <!-- ===================================================================== -->
+  <div class="bg-obsidian text-zinc-300 border-b border-zinc-800 text-[11px] sm:text-xs py-2">
+    <div class="ultra-wrap flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 mx-auto lg:mx-0">
+        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+        <span id="topNoticeText" class="font-medium tracking-wide">
+          PREMIUM CHINESE GADGETS &amp; DC GEAR • <span class="font-bangla text-gold-300 font-semibold">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span> • PROMO CODE: <strong class="text-white font-monoTech">BARAKAH10</strong>
+        </span>
+      </div>
+      <div class="hidden lg:flex items-center gap-5 text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-phone-volume text-gold-400"></i>
+          <span>Hotline: <strong id="headerHotline" class="text-white">01800-000000</strong></span>
+        </span>
+        <span class="text-zinc-700">|</span>
+        <a id="headerFbLink" href="https://www.facebook.com/profile.php?id=61595091404418" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition flex items-center gap-1.5">
+          <i class="fa-brands fa-facebook text-white"></i>
+          <span>Official Facebook Page</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY ULTRA-WIDE MONOCHROME HEADER                                -->
+  <!-- ===================================================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-xl border-b border-zinc-800 text-white">
+    <div class="ultra-wrap py-3 flex items-center justify-between gap-3 sm:gap-5">
+      
+      <!-- Brand Logo & Monogram -->
+      <a href="?" onclick="exitProductLanding(event)" class="flex items-center gap-3 shrink-0 group">
+        <div id="brandLogoContainer" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black border border-gold-500/80 p-1 flex items-center justify-center shadow-lg shadow-gold-500/15 overflow-hidden group-hover:scale-105 transition">
+          <!-- Default Gold & Silver TB Monogram SVG -->
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDF0BA"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#967214"/>
+              </linearGradient>
+              <linearGradient id="tbSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="50%" stop-color="#A1A1AA"/>
+                <stop offset="100%" stop-color="#3F3F46"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 22 H68 L64 31 H48 V78 H38 V31 H22 Z" fill="url(#tbGold)"/>
+            <path d="M48 22 H66 C77 22 83 28 83 36 C83 43 78 48 72 49 C80 51 85 56 85 64 C85 73 78 78 66 78 H48 V69 H64 C71 69 75 66 75 62 C75 57 71 54 64 54 H48 V45 H63 C69 45 73 42 73 37 C73 33 69 30 63 30 H48 Z" fill="url(#tbGold)"/>
+            <path d="M26 46 C44 41 62 52 79 74 L72 78 C57 58 42 49 26 52 Z" fill="url(#tbSilver)"/>
+          </svg>
+        </div>
+        <div>
+          <span id="uiBrandName" class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white block leading-none">
+            TechBarakah<span class="text-gold-grad">BD</span>
+          </span>
+          <span id="uiBrandTagline" class="text-[9px] sm:text-[10px] tracking-[0.24em] text-zinc-400 uppercase font-semibold block mt-1">
+            TECHNOLOGY WITH BARAKAH
+          </span>
+        </div>
+      </a>
+
+      <!-- Wide Search Bar (Desktop) -->
+      <div class="hidden lg:flex flex-1 max-w-2xl mx-4">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="desktopSearchInput"
+            oninput="onSearchCatalog(this.value)"
+            placeholder="Search Jumbo Zoom Torch, 12V DC Fan, Solar Emergency Light, Power Bank..."
+            class="w-full bg-zinc-900/90 border border-zinc-700 focus:border-gold-500 rounded-xl py-2.5 pl-11 pr-4 text-sm text-white placeholder-zinc-500 outline-none transition"
+          />
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+        </div>
+      </div>
+
+      <!-- Header Control Buttons -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Customer Orders Dashboard Button -->
+        <button
+          onclick="openOrdersModal()"
+          class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-gold-500/60 text-zinc-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition"
+          title="View All Customer Orders"
+        >
+          <i class="fa-solid fa-receipt text-gold-400"></i>
+          <span class="hidden sm:inline">Orders</span>
+          <span id="headerOrdersBadge" class="bg-gold-500 text-obsidian text-[11px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+
+        <!-- Control Studio (Full Edit Panel) Button -->
+        <button
+          onclick="openControlStudio('slider')"
+          class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-gold-500/50 text-gold-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition"
+          title="Edit Slider, Products, Theme, Animations & Download HTML (Ctrl+E)"
+        >
+          <i class="fa-solid fa-sliders text-gold-400"></i>
+          <span class="hidden md:inline">Control Studio</span>
+        </button>
+
+        <!-- Shopping Bag Button -->
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-obsidian font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition active:scale-95"
+        >
+          <i class="fa-solid fa-bag-shopping text-base"></i>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="headerCartBadge" class="bg-obsidian text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Input -->
+    <div class="lg:hidden border-t border-zinc-800 px-4 py-2 bg-black/70">
+      <div class="relative">
+        <input
+          type="text"
+          id="mobileSearchInput"
+          oninput="onSearchCatalog(this.value)"
+          placeholder="Search Jumbo Zoom Light, DC Fan, Power Bank..."
+          class="w-full bg-zinc-900 border border-zinc-700 focus:border-gold-500 rounded-lg py-1.5 pl-9 pr-3 text-xs text-white placeholder-zinc-500 outline-none"
+        />
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. DIRECT FACEBOOK VIDEO AD PRODUCT LANDING VIEW (`?product=slug`)    -->
+  <!--    Opens automatically when customer clicks "Order Now" on FB Ad      -->
+  <!-- ===================================================================== -->
+  <section id="fbProductLandingView" class="hidden border-b border-zinc-200">
+    <!-- Top Campaign Bar -->
+    <div class="bg-obsidian text-white py-2.5 border-b border-zinc-800">
+      <div class="ultra-wrap flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button onclick="exitProductLanding()" class="inline-flex items-center gap-2 text-zinc-300 hover:text-gold-400 font-bold transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back to All Gadgets</span>
+        </button>
+        <div class="flex items-center gap-2 text-gold-400 font-bold">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="font-bangla">অগ্রিম ১ টাকাও দিতে হবে না • প্রোডাক্ট হাতে পেয়ে চেক করে পেমেন্ট করুন</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Product Detail + Embedded 1-Step COD Checkout Form -->
+    <div id="fbProductLandingBody" class="ultra-wrap py-8 sm:py-12">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MAIN ULTRA-WIDE STOREFRONT VIEW                                    -->
+  <!-- ===================================================================== -->
+  <div id="mainStorefrontView">
+
+    <!-- FULL-WIDTH LANDSCAPE AUTO-SWIPING HERO BANNER SLIDER -->
+    <section
+      id="heroSliderSection"
+      onmouseenter="pauseHeroAutoSlide()"
+      onmouseleave="resumeHeroAutoSlide()"
+      class="relative w-full overflow-hidden bg-obsidian text-white border-b border-zinc-800 select-none"
+    >
+      <!-- Sliding Track (Moves Right-to-Left smoothly every 3 seconds) -->
+      <div
+        id="heroSliderTrack"
+        class="flex transition-transform duration-700 ease-out will-change-transform"
+        style="transform: translateX(0%);"
+      >
+        <!-- Slides injected dynamically -->
+      </div>
+
+      <!-- Manual Left & Right Navigation Arrows -->
+      <button
+        onclick="stepHeroSlide(-1)"
+        aria-label="Previous Slide"
+        class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black border border-white/25 hover:border-gold-400 text-white flex items-center justify-center backdrop-blur-md transition"
+      >
+        <i class="fa-solid fa-chevron-left text-sm sm:text-base"></i>
+      </button>
+      <button
+        onclick="stepHeroSlide(1)"
+        aria-label="Next Slide"
+        class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black border border-white/25 hover:border-gold-400 text-white flex items-center justify-center backdrop-blur-md transition"
+      >
+        <i class="fa-solid fa-chevron-right text-sm sm:text-base"></i>
+      </button>
+
+      <!-- Bottom Slide Indicators & Progress Bar -->
+      <div class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/55 backdrop-blur-md px-4 py-2 rounded-full border border-white/15">
+        <div id="heroSliderDots" class="flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TRUST & DELIVERY HIGHLIGHTS BAR -->
+    <section id="trustBarSection" class="bg-zinc-950 text-white border-b border-zinc-800 py-5">
+      <div class="ultra-wrap">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-gold-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm font-bangla">চেক করে পেমেন্ট</h3>
+              <p class="text-[11px] text-zinc-400">Open-Box Inspection</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-gold-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm font-bangla">সারা দেশে হোম ডেলিভারি</h3>
+              <p class="text-[11px] text-zinc-400">64 Districts Coverage</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-gold-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-shield-check"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm">7-Day Replacement</h3>
+              <p class="text-[11px] text-zinc-400">Instant Warranty Support</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-zinc-900 border border-zinc-800 text-gold-400 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xs sm:text-sm">1-Step Direct Order</h3>
+              <p class="text-[11px] text-zinc-400">No Messenger Waiting</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. ULTRA-WIDE PRODUCT CATALOG GRID                                  -->
+    <!-- =================================================================== -->
+    <main id="catalogSection" class="ultra-wrap py-12 sm:py-16">
+      
+      <!-- Section Heading & Sort Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal-node">
+        <div>
+          <span class="text-xs font-monoTech font-bold uppercase tracking-[0.24em] text-gold-600">FLAGSHIP COLLECTION</span>
+          <h2 id="uiCatalogHeading" class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight mt-1">
+            Chinese Tech Gadgets, Jumbo Lights &amp; DC Fans
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="catalogSortSelect" class="text-xs font-bold uppercase tracking-wider opacity-70">Sort:</label>
+          <select
+            id="catalogSortSelect"
+            onchange="onSortCatalog(this.value)"
+            class="bg-white text-obsidian border border-zinc-300 focus:border-obsidian rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold outline-none"
+          >
+            <option value="featured">Featured Collection</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabsBar" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 4-Column Ultra-Wide Responsive Product Grid -->
+      <div id="productsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="noProductsMessage" class="hidden border border-zinc-300 rounded-3xl p-12 text-center my-6">
+        <div class="w-14 h-14 rounded-2xl bg-obsidian text-gold-400 flex items-center justify-center mx-auto text-xl mb-3">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl">No matching products found</h3>
+        <p class="text-sm opacity-70 mt-1">Try resetting your search query or selecting "All".</p>
+        <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-xl bg-obsidian text-white font-bold text-xs">
+          Reset Filters
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. MONOCHROME EXECUTIVE FOOTER                                        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian text-zinc-400 border-t border-zinc-800 pt-14 pb-8">
+    <div class="ultra-wrap">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-zinc-800/90">
+        
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-black border border-gold-500/75 p-1 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 22 H68 L64 31 H48 V78 H38 V31 H22 Z" fill="#D4AF37"/>
+                <path d="M48 22 H66 C77 22 83 28 83 36 C83 43 78 48 72 49 C80 51 85 56 85 64 C85 73 78 78 66 78 H48 V69 H64 C71 69 75 66 75 62 C75 57 71 54 64 54 H48 V45 H63 C69 45 73 42 73 37 C73 33 69 30 63 30 H48 Z" fill="#D4AF37"/>
+                <path d="M26 46 C44 41 62 52 79 74 L72 78 C57 58 42 49 26 52 Z" fill="#A1A1AA"/>
+              </svg>
+            </div>
+            <div>
+              <h3 id="footerBrandTitle" class="font-display font-extrabold text-xl text-white">TechBarakahBD</h3>
+              <p id="footerBrandSub" class="text-[10px] tracking-[0.24em] text-gold-400 uppercase font-semibold">TECHNOLOGY WITH BARAKAH</p>
+            </div>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+            Flagship retailer of high-output T900 Jumbo Zoom flashlights, 12V rechargeable DC fans, solar emergency lanterns, and 22.5W SuperCharge power banks across Bangladesh.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a id="footerFbButton" href="https://www.facebook.com/profile.php?id=61595091404418" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-obsidian hover:bg-zinc-200 font-bold text-xs transition">
+              <i class="fa-brands fa-facebook text-sm"></i>
+              <span>Official Facebook Page</span>
+            </a>
+            <button onclick="openOrdersModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-gold-500 text-gold-400 font-bold text-xs transition">
+              <i class="fa-solid fa-receipt"></i>
+              <span>Orders Dashboard</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-white font-bold text-xs uppercase tracking-widest">Categories</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="exitProductLanding(); selectCatalogCategory('Jumbo Zoom Lights')" class="hover:text-white transition">Jumbo Zoom Lights</button></li>
+            <li><button onclick="exitProductLanding(); selectCatalogCategory('DC Rechargeable Fans')" class="hover:text-white transition">DC Rechargeable Fans</button></li>
+            <li><button onclick="exitProductLanding(); selectCatalogCategory('Emergency & Solar Lights')" class="hover:text-white transition">Emergency &amp; Solar Lights</button></li>
+            <li><button onclick="exitProductLanding(); selectCatalogCategory('Power Banks')" class="hover:text-white transition">PD Fast Power Banks</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-white font-bold text-xs uppercase tracking-widest">Delivery &amp; Offers</h4>
+          <ul class="space-y-2 text-sm font-bangla">
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>ঢাকার ভিতরে ডেলিভারি চার্জ: ৳<span id="footerInsideRate">70</span></li>
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>ঢাকার বাইরে ডেলিভারি চার্জ: ৳<span id="footerOutsideRate">130</span></li>
+            <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>প্রোমো কোড <strong class="text-gold-300 font-monoTech">BARAKAH10</strong> এ ১০% ছাড়</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <p>&copy; <span id="footerYearText">2026</span> <span id="footerCopyrightName">Tech Barakah BD</span>. All rights reserved.</p>
+        <p class="font-bangla text-zinc-400">প্রযুক্তি ও বিশ্বস্ততার অনন্য সমন্বয়</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 7. ORDER CONFIRMATION & 80MM THERMAL RECEIPT MODAL                    -->
+  <!-- ===================================================================== -->
+  <div id="orderConfirmedModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white text-obsidian rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-zinc-200">
+      <div class="p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-obsidian text-gold-400 flex items-center justify-center mx-auto text-3xl shadow-lg">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase">Order Confirmed</span>
+          <h3 class="font-display font-extrabold text-2xl mt-2 font-bangla">আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে!</h3>
+          <p class="text-xs text-zinc-500 mt-1 font-bangla">আমাদের প্রতিনিধি শীঘ্রই কল করে ডেলিভারি কনফার্ম করবেন। মেসেজ করার প্রয়োজন নেই।</p>
+        </div>
+
+        <!-- Thermal Invoice Container -->
+        <div id="thermalReceiptArea" class="text-left bg-zinc-50 border border-zinc-200 rounded-2xl p-4 text-xs font-mono space-y-1.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <button onclick="window.print()" class="py-3 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-obsidian font-bold text-xs flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-print"></i>
+            <span>Print Invoice</span>
+          </button>
+          <button onclick="closeOrderConfirmedModal()" class="py-3 px-4 rounded-xl bg-obsidian text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-zinc-800 transition">
+            <span>Done</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SLIDE-OVER SHOPPING BAG DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cartSlidePanel" class="fixed top-0 right-0 h-full w-full max-w-md bg-white text-obsidian z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-5 py-4 bg-obsidian text-white flex items-center justify-between border-b border-zinc-800">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-gold-400"></i>
+        <h3 class="font-display font-bold text-lg">Your Shopping Bag</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cartPanelBody" class="flex-1 overflow-y-auto p-5 space-y-4 bg-zinc-50">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 9. DEDICATED ORDERS MANAGEMENT DASHBOARD MODAL                        -->
+  <!-- ===================================================================== -->
+  <div id="ordersDashboardModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white text-obsidian rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-zinc-200">
+      <div class="px-5 py-4 bg-obsidian text-white flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-gold-500/40 text-gold-400 flex items-center justify-center">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg">Customer Orders Management Dashboard</h3>
+            <p class="text-[11px] text-zinc-400">Direct orders from Facebook Video Ads &amp; Storefront — Call, Update Status, Print Invoice or Sync to Google Sheet</p>
+          </div>
+        </div>
+        <button onclick="closeOrdersModal()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 bg-zinc-50 space-y-5">
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase text-zinc-400">Total Orders</p>
+            <p id="statTotalOrders" class="font-monoTech font-bold text-2xl mt-1">0</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase text-zinc-400">Pending Call</p>
+            <p id="statPendingOrders" class="font-monoTech font-bold text-2xl text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase text-zinc-400">Confirmed / Shipped</p>
+            <p id="statConfirmedOrders" class="font-monoTech font-bold text-2xl text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+            <p class="text-[11px] font-bold uppercase text-zinc-400">Total COD Value</p>
+            <p class="font-monoTech font-bold text-2xl text-obsidian mt-1">৳<span id="statTotalRevenue">0</span></p>
+          </div>
+        </div>
+
+        <!-- Search & Export Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-zinc-200 rounded-2xl p-3.5">
+          <input
+            type="text"
+            id="ordersFilterInput"
+            oninput="renderOrdersTable()"
+            placeholder="Search Order ID, Customer Name, Phone, or Product..."
+            class="flex-1 min-w-[220px] bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none"
+          />
+          <div class="flex items-center gap-2">
+            <button onclick="openControlStudio('sync')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-table"></i>
+              <span>Google Sheet Sync</span>
+            </button>
+            <button onclick="exportOrdersToCSV()" class="px-4 py-2 rounded-xl bg-obsidian text-white font-bold text-xs flex items-center gap-1.5 hover:bg-zinc-800 transition">
+              <i class="fa-solid fa-file-csv text-gold-400"></i>
+              <span>Export CSV</span>
+            </button>
+            <button onclick="clearAllStoredOrders()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-obsidian text-zinc-200 uppercase text-[11px]">
+                  <th class="py-3 px-4">Order ID &amp; Date</th>
+                  <th class="py-3 px-4">Customer &amp; Phone</th>
+                  <th class="py-3 px-4">Items Ordered</th>
+                  <th class="py-3 px-4">Delivery Address</th>
+                  <th class="py-3 px-4">Total COD</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Invoice</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody" class="divide-y divide-zinc-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. COMPLETE CONTROL STUDIO MODAL (SLIDER, PRODUCTS, THEME, ANIMATION)-->
+  <!-- ===================================================================== -->
+  <div id="controlStudioModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white text-obsidian rounded-3xl w-full max-w-6xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden border border-zinc-200">
+      
+      <!-- Top Studio Header -->
+      <div class="px-5 py-4 bg-obsidian text-white flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-gold-500/40 text-gold-400 flex items-center justify-center">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg">Tech Barakah BD — Complete Control Studio</h3>
+            <p class="text-[11px] text-zinc-400">Customize Hero Slider, Products, FB Ad Links, Theme, Glaze Animations &amp; Export Production HTML</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="downloadUpdatedHTML()" class="glazed-cta px-4 py-2.5 rounded-xl bg-gold-grad text-obsidian font-extrabold text-xs flex items-center gap-1.5 shadow hover:brightness-105 transition">
+            <i class="fa-solid fa-download"></i>
+            <span>Download Updated HTML</span>
+          </button>
+          <button onclick="closeControlStudio()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="flex border-b border-zinc-200 bg-zinc-50 px-5 gap-6 text-xs sm:text-sm font-bold overflow-x-auto">
+        <button id="studioTabSlider" onclick="switchStudioTab('slider')" class="py-3.5 border-b-2 border-obsidian text-obsidian whitespace-nowrap">
+          <i class="fa-solid fa-images mr-1.5 text-gold-600"></i>Hero Slider
+        </button>
+        <button id="studioTabProducts" onclick="switchStudioTab('products')" class="py-3.5 border-b-2 border-transparent text-zinc-500 hover:text-obsidian whitespace-nowrap">
+          <i class="fa-solid fa-boxes-stacked mr-1.5 text-gold-600"></i>Products &amp; FB Ad Links
+        </button>
+        <button id="studioTabAppearance" onclick="switchStudioTab('appearance')" class="py-3.5 border-b-2 border-transparent text-zinc-500 hover:text-obsidian whitespace-nowrap">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-gold-600"></i>Theme, Text &amp; Animations
+        </button>
+        <button id="studioTabSync" onclick="switchStudioTab('sync')" class="py-3.5 border-b-2 border-transparent text-zinc-500 hover:text-obsidian whitespace-nowrap">
+          <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-gold-600"></i>Google Sheet Sync
+        </button>
+      </div>
+
+      <!-- Studio Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 bg-zinc-50">
+        
+        <!-- TAB A: HERO SLIDER EDITOR -->
+        <div id="studioPanelSlider" class="space-y-6">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="slideFormHeading" class="font-display font-extrabold text-sm uppercase tracking-wider">+ Add / Edit Landscape Hero Slide</h4>
+              <button id="cancelSlideEditBtn" onclick="resetSlideForm()" class="hidden text-xs font-bold text-red-600 hover:underline">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="editSlideId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Slide Badge (e.g. LATEST ARRIVAL)</label>
+                <input type="text" id="inpSlideBadge" placeholder="LATEST ARRIVAL • T900 SERIES" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Main Headline (English / Bangla) *</label>
+                <input type="text" id="inpSlideTitle" placeholder="T900 Jumbo Zoom Tactical Torch" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Target Product Slug (For Order Now Button)</label>
+                <input type="text" id="inpSlideTargetSlug" placeholder="jumbo-zoom-light" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-mono outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1">Subtitle / Offer Description</label>
+                <input type="text" id="inpSlideSubtitle" placeholder="1200m Long-Range Beam • 5000mAh Power Bank Output • Cash on Delivery" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Button Label</label>
+                <input type="text" id="inpSlideCta" placeholder="Order Now / অর্ডার করুন" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-xs font-bold mb-1">Landscape Banner Image URL or Upload from Device</label>
+                <div class="flex gap-2">
+                  <input type="text" id="inpSlideImage" placeholder="https://... or click Upload Landscape Photo ->" class="flex-1 bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+                  <label class="cursor-pointer px-4 py-2 rounded-xl bg-obsidian text-gold-400 font-bold text-xs flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Upload Photo</span>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'inpSlideImage', 1280)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="saveHeroSlide()" class="px-6 py-2.5 rounded-xl bg-obsidian text-white font-extrabold text-xs hover:bg-zinc-800 transition">
+                Save Hero Slide
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-bold text-sm">Active Auto-Swiping Hero Slides (Swipes Right-to-Left every 3s)</h4>
+            <div id="studioSlidesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: PRODUCTS & FB AD LINKS -->
+        <div id="studioPanelProducts" class="hidden space-y-6">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="prodFormHeading" class="font-display font-extrabold text-sm uppercase tracking-wider">+ Add / Edit Product</h4>
+              <button id="cancelProdEditBtn" onclick="resetProductForm()" class="hidden text-xs font-bold text-red-600 hover:underline">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="editProductId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Product Name (English) *</label>
+                <input type="text" id="inpProdName" placeholder="T900 Tactical Jumbo Zoom Torch Light" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Bangla Title / Subtitle</label>
+                <input type="text" id="inpProdBangla" placeholder="টি৯০০ ট্যাকটিক্যাল জাম্বো জুম টর্চ লাইট" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-bangla outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">FB Ad URL Slug (e.g. jumbo-zoom-light)</label>
+                <input type="text" id="inpProdSlug" placeholder="jumbo-zoom-light" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-mono outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Category *</label>
+                <input type="text" id="inpProdCategory" placeholder="Jumbo Zoom Lights" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Offer Price (৳) *</label>
+                <input type="number" id="inpProdPrice" placeholder="1450" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Regular Price (৳)</label>
+                <input type="number" id="inpProdOldPrice" placeholder="2100" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Badge Label</label>
+                <input type="text" id="inpProdBadge" placeholder="BEST SELLER" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1">Product Image URL or Upload from Device</label>
+                <div class="flex gap-2">
+                  <input type="text" id="inpProdImage" placeholder="https://... or click Upload ->" class="flex-1 bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+                  <label class="cursor-pointer px-4 py-2 rounded-xl bg-obsidian text-gold-400 font-bold text-xs flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Upload</span>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'inpProdImage', 680)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-xs font-bold mb-1">Product Specifications (Separate bullets with • )</label>
+                <input type="text" id="inpProdSpecs" placeholder="P900 Quad-Core LED • 1200m Telescopic Zoom • 5000mAh Battery • Built-in USB Power Bank" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="saveProductItem()" class="px-6 py-2.5 rounded-xl bg-obsidian text-white font-extrabold text-xs hover:bg-zinc-800 transition">
+                Save Product
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-bold text-sm">Active Products &amp; 1-Click Facebook Video Ad Campaign Links</h4>
+            <div id="studioProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB C: THEME, TEXT & ANIMATION SETTINGS -->
+        <div id="studioPanelAppearance" class="hidden space-y-6">
+          <!-- Brand, Logo & Delivery -->
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <h4 class="font-display font-extrabold text-sm uppercase tracking-wider">Brand Identity, Logo, Labels &amp; Delivery Rates</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Brand Name</label>
+                <input type="text" id="cfgBrandName" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Tagline</label>
+                <input type="text" id="cfgTagline" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Inside Dhaka Delivery (৳)</label>
+                <input type="number" id="cfgInsideFee" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Outside Dhaka Delivery (৳)</label>
+                <input type="number" id="cfgOutsideFee" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Hotline Number</label>
+                <input type="text" id="cfgHotline" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Facebook Page URL</label>
+                <input type="url" id="cfgFbUrl" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1">Custom Logo URL or Upload Logo</label>
+                <div class="flex gap-2">
+                  <input type="text" id="cfgLogoUrl" placeholder="Leave blank for default TB Gold Monogram" class="flex-1 bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+                  <label class="cursor-pointer px-4 py-2 rounded-xl bg-obsidian text-gold-400 font-bold text-xs flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Logo</span>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'cfgLogoUrl', 240)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1">Catalog Heading (English / Bangla)</label>
+                <input type="text" id="cfgCatalogHeading" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1">Order Now Button Text (English / Bangla)</label>
+                <input type="text" id="cfgOrderBtnText" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-bangla outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme & Kinetic Glaze Animations -->
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <h4 class="font-display font-extrabold text-sm uppercase tracking-wider">Theme Mode &amp; Glaze / Scroll Animations</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Theme Mode</label>
+                <select id="cfgThemeMode" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                  <option value="bw-split">Black &amp; White Split (Flagship)</option>
+                  <option value="obsidian-dark">Obsidian Stealth Black</option>
+                  <option value="crisp-white">Crisp Gallery White</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Order Button Glaze Effect</label>
+                <select id="cfgGlazeMode" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                  <option value="pulse">Glaze Shimmer + Gold Pulse</option>
+                  <option value="shimmer">Glaze Light Sweep Only</option>
+                  <option value="off">Off (Solid Button)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Glaze Sweep Speed</label>
+                <select id="cfgGlazeSpeed" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                  <option value="1.6s">Fast (1.6s High Energy)</option>
+                  <option value="2.6s">Balanced (2.6s Flagship)</option>
+                  <option value="4s">Slow (4.0s Luxury)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Scroll Reveal Animation</label>
+                <select id="cfgRevealMode" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                  <option value="glide">Cinematic Vertical Glide</option>
+                  <option value="spring">Apple Spring Scale</option>
+                  <option value="slide-x">Horizontal Slide-In</option>
+                  <option value="instant">Instant (No Delay)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Card Hover Animation</label>
+                <select id="cfgCardHover" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                  <option value="tilt">3D Magnetic Tilt + Lift</option>
+                  <option value="zoom">Smooth Zoom + Elevation</option>
+                  <option value="none">None (Static)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button onclick="saveAppearanceAndSettings()" class="px-6 py-2.5 rounded-xl bg-obsidian text-gold-400 font-extrabold text-xs hover:bg-zinc-800 transition">
+                Apply All Theme &amp; Animation Changes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB D: GOOGLE SHEET LIVE SYNC -->
+        <div id="studioPanelSync" class="hidden space-y-5">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-table"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-extrabold text-base">Automatic Google Sheet Order Sync</h4>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1 leading-relaxed">
+                  When customers order from their phones via your Facebook Video Ads, orders are saved locally and can also be sent automatically to your Google Sheet in real time—so you never need to check Messenger!
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">Google Apps Script Web App URL</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="cfgWebhookUrl" placeholder="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec" class="flex-1 bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-mono outline-none" />
+                <button onclick="saveWebhookSetting()" class="px-5 py-2.5 rounded-xl bg-obsidian text-gold-400 font-bold text-xs shrink-0">
+                  Save Webhook URL
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-zinc-900 text-zinc-200 rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gold-400">Step 1: Open Google Sheet &gt; Extensions &gt; Apps Script &gt; Paste &amp; Deploy as Web App (Anyone)</span>
+                <button onclick="copyAppsScriptCode()" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">
+                  Copy Script
+                </button>
+              </div>
+              <pre id="appsScriptSnippet" class="text-[11px] font-mono text-zinc-300 overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([data.date, data.orderId, data.customerName, data.phone, data.address, data.zone, data.itemsSummary, data.total, data.status]);
+  return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. TOAST NOTIFICATION                                                -->
+  <!-- ===================================================================== -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-3 rounded-full bg-obsidian border border-gold-500/75 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5">
+      <i class="fa-solid fa-circle-check text-gold-400"></i>
+      <span id="toastBannerMsg">Updated!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. CORE APPLICATION SCRIPT & SERIALIZED DATA                         -->
+  <!-- ===================================================================== -->
+  <script id="serializedStoreData">
+    const DEFAULT_STORE_STATE = {
+      config: {
+        brandName: "TechBarakahBD",
+        tagline: "TECHNOLOGY WITH BARAKAH",
+        logoUrl: "",
+        hotline: "01800-000000",
+        fbUrl: "https://www.facebook.com/profile.php?id=61595091404418",
+        insideFee: 70,
+        outsideFee: 130,
+        catalogHeading: "Chinese Tech Gadgets, Jumbo Lights & DC Fans",
+        orderBtnText: "অর্ডার করুন / Order Now",
+        themeMode: "bw-split",
+        glazeMode: "pulse",
+        glazeSpeed: "2.6s",
+        revealMode: "glide",
+        cardHover: "tilt",
+        webhookUrl: ""
+      },
+      slides: [
+        {
+          id: "slide-1",
+          badge: "LATEST ARRIVAL • T900 SERIES",
+          title: "T900 Jumbo Zoom Tactical Torch Light",
+          subtitle: "1200m Long-Range Telescopic Beam • 5000mAh Power Bank Output • Zero Advance COD",
+          ctaText: "অর্ডার করুন / Order Now",
+          targetSlug: "jumbo-zoom-light",
+          svgType: "hero-torch",
+          image: ""
+        },
+        {
+          id: "slide-2",
+          badge: "HIGH-SPEED 12V COOLING",
+          title: "12V Rechargeable High-Speed DC Table Fan",
+          subtitle: "Brushless Copper Motor • Up to 8 Hours Continuous Backup • AC/DC & Solar Input",
+          ctaText: "অর্ডার করুন / Order Now",
+          targetSlug: "high-speed-dc-fan",
+          svgType: "hero-fan",
+          image: ""
+        },
+        {
+          id: "slide-3",
+          badge: "EMERGENCY & POWER GEAR",
+          title: "Solar AC/DC Lantern & 22.5W PD Power Bank",
+          subtitle: "360° Ultra-Bright Daylight LED & 20,000mAh SuperCharge Digital Display",
+          ctaText: "অর্ডার করুন / Order Now",
+          targetSlug: "solar-ac-dc-emergency",
+          svgType: "hero-solar",
+          image: ""
+        }
+      ],
+      products: [
+        {
+          id: "prod-1",
+          slug: "jumbo-zoom-light",
+          name: "T900 Tactical Jumbo Zoom Torch Light",
+          banglaTitle: "টি৯০০ ট্যাকটিক্যাল জাম্বো জুম টর্চ লাইট (১২০০ মিটার রেঞ্জ)",
+          category: "Jumbo Zoom Lights",
+          badge: "BEST SELLER",
+          price: 1450,
+          oldPrice: 2100,
+          stock: 18,
+          svgType: "t900-torch",
+          image: "",
+          specs: "P900 Quad-Core High-Intensity LED • 1200m Telescopic Long-Range Zoom • 5000mAh Rechargeable Lithium Battery • Built-in USB Power Bank Output • Heavy-Duty Matte Black Aircraft Aluminum"
+        },
+        {
+          id: "prod-2",
+          slug: "high-speed-dc-fan",
+          name: "12V Rechargeable High-Speed DC Table Fan",
+          banglaTitle: "১২ ভোল্ট রিচার্জেবল হাই-স্পিড ডিসি টেবিল ফ্যান (৮ ঘণ্টা ব্যাকআপ)",
+          category: "DC Rechargeable Fans",
+          badge: "TOP RATED",
+          price: 2350,
+          oldPrice: 3200,
+          stock: 14,
+          svgType: "dc-table-fan",
+          image: "",
+          specs: "High-RPM Brushless Copper DC Motor • 4 to 8 Hours Continuous Backup • Dual AC/DC & 12V Solar Charging Support • Stepless Wind Speed Controller + Night LED"
+        },
+        {
+          id: "prod-3",
+          slug: "solar-ac-dc-emergency",
+          name: "Dual Solar + AC/DC Emergency LED Lantern",
+          banglaTitle: "ডুয়াল সোলার ও এসি/ডিসি ইমারজেন্সি এলইডি লণ্ঠন",
+          category: "Emergency & Solar Lights",
+          badge: "32% OFF",
+          price: 980,
+          oldPrice: 1450,
+          stock: 27,
+          svgType: "solar-lantern",
+          image: "",
+          specs: "360° 60-SMD High-Lumen Daylight Panel • Built-in Monocrystalline Solar Charging • Direct AC Plug + DC Input • Foldable Metal Hanging Hook"
+        },
+        {
+          id: "prod-4",
+          slug: "portable-mist-fan",
+          name: "Ultrasonic Nano-Mist Portable Desk Cooler",
+          banglaTitle: "আল্ট্রাসনিক ন্যানো-মিস্ট পোর্টেবল এয়ার কুলার ফ্যান",
+          category: "DC Rechargeable Fans",
+          badge: "NEW ARRIVAL",
+          price: 1650,
+          oldPrice: 2200,
+          stock: 16,
+          svgType: "nano-mist-fan",
+          image: "",
+          specs: "Ultrasonic Cool Nano-Mist Humidifier • 600ml Large Water Tank • 4000mAh Type-C Rechargeable Battery • 3 Wind Speeds + 7-Color Ambient Light"
+        },
+        {
+          id: "prod-5",
+          slug: "sensor-led-headlamp",
+          name: "Motion-Sensor Cob-LED Night Headlamp",
+          banglaTitle: "মোশন সেন্সর সিওবি-এলইডি নাইট হেডল্যাম্প",
+          category: "Jumbo Zoom Lights",
+          badge: "WATERPROOF",
+          price: 750,
+          oldPrice: 1100,
+          stock: 31,
+          svgType: "cob-headlamp",
+          image: "",
+          specs: "230° Wide-Angle COB Strip + Long-Beam XPE Spotlight • Hands-Free Wave Motion Sensor • IPX5 Weather & Rain Proof • Lightweight Type-C Rechargeable"
+        },
+        {
+          id: "prod-6",
+          slug: "20000mah-pd-powerbank",
+          name: "20,000mAh 22.5W SuperCharge Digital Power Bank",
+          banglaTitle: "২০,০০০mAh ২২.৫ ওয়াট সুপারচার্জ ডিজিটাল পাওয়ার ব্যাংক",
+          category: "Power Banks",
+          badge: "FAST PD",
+          price: 1890,
+          oldPrice: 2500,
+          stock: 12,
+          svgType: "pd-powerbank",
+          image: "",
+          specs: "20,000mAh High-Density Lithium Polymer Cell • 22.5W SuperCharge + 20W Two-Way Type-C PD • Smart LED Percentage Display • Dual USB-A + Type-C Outputs"
+        }
+      ]
+    };
+
+    // High-Craft Vector Visuals (Used when no external photo is uploaded)
+    function renderVisualAsset(item, imgClass = "w-full h-full object-cover") {
+      if (item.image && item.image.trim() !== "") {
+        return `<img src="${item.image}" alt="${escapeHtml(item.name || item.title || 'Tech Barakah BD')}" onerror="this.src='https://placehold.co/1200x600/09090B/D4AF37?text=TechBarakahBD'" class="${imgClass}" />`;
+      }
+
+      const type = item.svgType || "t900-torch";
+      const svgMap = {
+        "hero-torch": `
+          <svg viewBox="0 0 1200 500" class="w-full h-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1200" height="500" fill="#09090B"/>
+            <circle cx="920" cy="250" r="290" fill="#D4AF37" opacity="0.1"/>
+            <polygon points="780,210 1200,40 1200,430 780,295" fill="#FFFFFF" opacity="0.14"/>
+            <g transform="translate(620, 120) rotate(-18 200 130)">
+              <rect x="40" y="105" width="210" height="56" rx="12" fill="#18181B" stroke="#71717A" stroke-width="2"/>
+              <rect x="235" y="100" width="18" height="66" rx="3" fill="#D4AF37"/>
+              <path d="M253 92 L355 76 L355 190 L253 174 Z" fill="#111114" stroke="#FFFFFF" stroke-width="2.5"/>
+              <ellipse cx="355" cy="133" rx="10" ry="56" fill="#FEF08A"/>
+              <circle cx="195" cy="133" r="10" fill="#D4AF37"/>
+            </g>
+          </svg>`,
+        "hero-fan": `
+          <svg viewBox="0 0 1200 500" class="w-full h-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1200" height="500" fill="#09090B"/>
+            <circle cx="910" cy="240" r="260" fill="#FFFFFF" opacity="0.06"/>
+            <g transform="translate(760, 45)">
+              <rect x="65" y="340" width="190" height="30" rx="15" fill="#18181B" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="148" y="275" width="24" height="68" fill="#3F3F46"/>
+              <circle cx="160" cy="175" r="115" fill="#111114" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="160" cy="175" r="98" fill="none" stroke="#52525B" stroke-width="2" stroke-dasharray="6 6"/>
+              <path d="M160 175 C135 105, 195 90, 180 162 Z" fill="#FAFAFA"/>
+              <path d="M160 175 C230 180, 224 235, 166 198 Z" fill="#FAFAFA"/>
+              <path d="M160 175 C110 225, 76 180, 142 162 Z" fill="#FAFAFA"/>
+              <circle cx="160" cy="175" r="24" fill="#09090B" stroke="#D4AF37" stroke-width="4"/>
+            </g>
+          </svg>`,
+        "hero-solar": `
+          <svg viewBox="0 0 1200 500" class="w-full h-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1200" height="500" fill="#09090B"/>
+            <circle cx="910" cy="250" r="270" fill="#D4AF37" opacity="0.09"/>
+            <g transform="translate(750, 70)">
+              <rect x="40" y="60" width="220" height="230" rx="26" fill="#18181B" stroke="#FFFFFF" stroke-width="2.5"/>
+              <rect x="64" y="88" width="172" height="132" rx="14" fill="#FAFAFA"/>
+              <rect x="105" y="242" width="90" height="18" rx="9" fill="#D4AF37"/>
+            </g>
+          </svg>`,
+        "t900-torch": `
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#09090B"/>
+            <polygon points="245,92 396,18 396,195 245,146" fill="#FFFFFF" opacity="0.14"/>
+            <g transform="rotate(-24 200 155)">
+              <rect x="70" y="130" width="138" height="40" rx="8" fill="#18181B" stroke="#71717A" stroke-width="1.5"/>
+              <rect x="195" y="127" width="12" height="46" rx="2" fill="#D4AF37"/>
+              <path d="M207 122 L272 112 L272 190 L207 180 Z" fill="#111114" stroke="#FFFFFF" stroke-width="1.5"/>
+              <ellipse cx="272" cy="151" rx="7" ry="38" fill="#FEF08A"/>
+              <circle cx="172" cy="150" r="7" fill="#D4AF37"/>
+            </g>
+            <text x="20" y="276" fill="#D4AF37" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">T900 JUMBO ZOOM • 1200M</text>
+          </svg>`,
+        "dc-table-fan": `
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#09090B"/>
+            <rect x="132" y="236" width="136" height="22" rx="11" fill="#18181B" stroke="#FFFFFF" stroke-width="1.5"/>
+            <rect x="191" y="190" width="18" height="48" fill="#3F3F46"/>
+            <circle cx="200" cy="126" r="76" fill="#111114" stroke="#FFFFFF" stroke-width="3.5"/>
+            <path d="M200 126 C185 82, 222 72, 212 118 Z" fill="#FAFAFA"/>
+            <path d="M200 126 C244 128, 240 165, 204 140 Z" fill="#FAFAFA"/>
+            <path d="M200 126 C168 158, 146 128, 188 118 Z" fill="#FAFAFA"/>
+            <circle cx="200" cy="126" r="16" fill="#09090B" stroke="#D4AF37" stroke-width="3"/>
+            <text x="20" y="278" fill="#D4AF37" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">12V BRUSHLESS DC MOTOR</text>
+          </svg>`,
+        "solar-lantern": `
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#09090B"/>
+            <path d="M150 68 L150 48 L250 48 L250 68" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+            <rect x="115" y="68" width="170" height="165" rx="18" fill="#18181B" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="132" y="86" width="136" height="102" rx="10" fill="#FAFAFA"/>
+            <circle cx="155" cy="210" r="7" fill="#10B981"/>
+            <rect x="205" y="203" width="54" height="14" rx="7" fill="#D4AF37"/>
+            <text x="20" y="276" fill="#D4AF37" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">SOLAR + AC/DC 360° LANTERN</text>
+          </svg>`,
+        "nano-mist-fan": `
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#09090B"/>
+            <rect x="140" y="175" width="120" height="72" rx="16" fill="#18181B" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="200" cy="115" r="62" fill="#111114" stroke="#D4AF37" stroke-width="3.5"/>
+            <circle cx="200" cy="115" r="14" fill="#FFFFFF"/>
+            <text x="20" y="276" fill="#D4AF37" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">ULTRASONIC NANO-MIST</text>
+          </svg>`,
+        "cob-headlamp": `
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#09090B"/>
+            <polygon points="225,115 385,60 385,205 225,165" fill="#FFFFFF" opacity="0.16"/>
+            <ellipse cx="165" cy="145" rx="78" ry="44" fill="none" stroke="#3F3F46" stroke-width="14"/>
+            <rect x="195" y="110" width="46" height="62" rx="12" fill="#18181B" stroke="#FFFFFF" stroke-width="2.5"/>
+            <circle cx="226" cy="141" r="18" fill="#FEF08A" stroke="#D4AF37" stroke-width="3"/>
+            <text x="20" y="276" fill="#D4AF37" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">WAVE MOTION SENSOR COB</text>
+          </svg>`,
+        "pd-powerbank": `
+          <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#09090B"/>
+            <rect x="135" y="45" width="130" height="200" rx="22" fill="#18181B" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="155" y="68" width="90" height="44" rx="10" fill="#09090B" stroke="#D4AF37" stroke-width="1.5"/>
+            <text x="200" y="96" text-anchor="middle" fill="#D4AF37" font-family="Space Grotesk, monospace" font-size="18" font-weight="700">100%</text>
+            <text x="200" y="175" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">22.5W PD</text>
+            <text x="20" y="276" fill="#D4AF37" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">SUPERCHARGE DIGITAL PD</text>
+          </svg>`
+      };
+
+      return svgMap[type] || svgMap["t900-torch"];
+    }
+
+    const STORAGE_KEY_STORE = "tb_flagship_store_v5";
+    const STORAGE_KEY_ORDERS = "tb_flagship_orders_v5";
+
+    let storeState = loadStoreFromLocal();
+    let allOrders = loadOrdersFromLocal();
+    let bagItems = [];
+    let activeCategory = "All";
+    let searchTerm = "";
+    let sortMode = "featured";
+    let currentSlideIdx = 0;
+    let heroAutoTimer = null;
+    let directPromoUsed = false;
+
+    function loadStoreFromLocal() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_STORE);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STORE_STATE));
+    }
+
+    function saveStoreToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(storeState));
+      } catch (e) {
+        showToast("Storage full—click 'Download Updated HTML' to export.");
+      }
+    }
+
+    function loadOrdersFromLocal() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ORDERS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveOrdersToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(allOrders));
+      } catch (e) {}
+      document.getElementById("headerOrdersBadge").textContent = allOrders.length;
+    }
+
+    // =========================================================================
+    // APPLY BRAND CONFIG, THEME & GLAZE / SCROLL ANIMATIONS
+    // =========================================================================
+    function applyStoreAppearance() {
+      const c = storeState.config;
+      document.title = `${c.brandName} | ${c.tagline}`;
+      document.getElementById("uiBrandName").textContent = c.brandName;
+      document.getElementById("uiBrandTagline").textContent = c.tagline;
+      document.getElementById("footerBrandTitle").textContent = c.brandName;
+      document.getElementById("footerBrandSub").textContent = c.tagline;
+      document.getElementById("footerCopyrightName").textContent = c.brandName;
+      document.getElementById("footerYearText").textContent = new Date().getFullYear();
+
+      document.getElementById("headerHotline").textContent = c.hotline;
+      document.getElementById("headerFbLink").href = c.fbUrl;
+      document.getElementById("footerFbButton").href = c.fbUrl;
+      document.getElementById("footerInsideRate").textContent = c.insideFee;
+      document.getElementById("footerOutsideRate").textContent = c.outsideFee;
+      document.getElementById("uiCatalogHeading").textContent = c.catalogHeading;
+
+      if (c.logoUrl && c.logoUrl.trim() !== "") {
+        document.getElementById("brandLogoContainer").innerHTML = `<img src="${c.logoUrl}" alt="${escapeHtml(c.brandName)}" class="w-full h-full object-cover rounded-full" />`;
+      }
+
+      document.body.setAttribute("data-theme", c.themeMode || "bw-split");
+      document.body.setAttribute("data-glaze", c.glazeMode || "pulse");
+      document.body.setAttribute("data-reveal", c.revealMode || "glide");
+      document.body.setAttribute("data-card-hover", c.cardHover || "tilt");
+      document.documentElement.style.setProperty("--glaze-speed", c.glazeSpeed || "2.6s");
+
+      document.getElementById("headerOrdersBadge").textContent = allOrders.length;
+    }
+
+    // =========================================================================
+    // FULL-WIDTH LANDSCAPE AUTO-SWIPING HERO SLIDER (RIGHT-TO-LEFT EVERY 3S)
+    // =========================================================================
+    function renderHeroBannerSlider() {
+      const track = document.getElementById("heroSliderTrack");
+      const dots = document.getElementById("heroSliderDots");
+      const slides = storeState.slides || [];
+
+      if (slides.length === 0) {
+        track.innerHTML = "";
+        dots.innerHTML = "";
+        return;
+      }
+
+      if (currentSlideIdx >= slides.length) currentSlideIdx = 0;
+
+      track.innerHTML = slides.map(s => `
+        <div class="w-full flex-shrink-0 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] flex items-center bg-obsidian overflow-hidden">
+          <!-- Full-Width Landscape Background Media -->
+          <div class="absolute inset-0">
+            ${renderVisualAsset(s, "w-full h-full object-cover opacity-65")}
+            <div class="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/20"></div>
+          </div>
+
+          <!-- Ultra-Wide Content Overlay -->
+          <div class="ultra-wrap relative z-10 py-10 sm:py-16">
+            <div class="max-w-2xl space-y-4 sm:space-y-5">
+              ${s.badge ? `
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-gold-500/60 text-gold-300 text-[10px] sm:text-xs font-monoTech font-bold tracking-[0.2em] uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                  ${escapeHtml(s.badge)}
+                </span>` : ""}
+
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-6xl leading-[1.08] tracking-tight text-white drop-shadow">
+                ${escapeHtml(s.title)}
+              </h1>
+
+              <p class="text-zinc-300 text-xs sm:text-base lg:text-lg leading-relaxed max-w-xl">
+                ${escapeHtml(s.subtitle)}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  onclick="openProductLanding('${escapeHtml(s.targetSlug || (storeState.products[0]?.slug || ''))}')"
+                  class="glazed-cta px-7 py-3.5 sm:px-8 sm:py-4 rounded-xl bg-gold-grad text-obsidian font-extrabold text-xs sm:text-base shadow-xl transition flex items-center gap-2.5 font-bangla"
+                >
+                  <span>${escapeHtml(s.ctaText || storeState.config.orderBtnText)}</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <a
+                  href="#catalogSection"
+                  class="px-5 py-3.5 sm:px-6 sm:py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition"
+                >
+                  Explore Catalog
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = slides.map((_, idx) => `
+        <button
+          onclick="goToHeroSlide(${idx})"
+          aria-label="Slide ${idx + 1}"
+          class="h-2 rounded-full transition-all duration-300 ${idx === currentSlideIdx ? "w-8 bg-gold-400" : "w-2 bg-white/40 hover:bg-white/75"}"
+        ></button>
+      `).join("");
+
+      updateSliderPosition();
+    }
+
+    function updateSliderPosition() {
+      const track = document.getElementById("heroSliderTrack");
+      if (track) {
+        track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
+      }
+      const dots = document.getElementById("heroSliderDots")?.children;
+      if (dots) {
+        Array.from(dots).forEach((dot, i) => {
+          dot.className = `h-2 rounded-full transition-all duration-300 ${i === currentSlideIdx ? "w-8 bg-gold-400" : "w-2 bg-white/40 hover:bg-white/75"}`;
+        });
+      }
+    }
+
+    function stepHeroSlide(delta) {
+      const total = storeState.slides.length;
+      if (total <= 1) return;
+      currentSlideIdx = (currentSlideIdx + delta + total) % total;
+      updateSliderPosition();
+    }
+
+    function goToHeroSlide(idx) {
+      currentSlideIdx = idx;
+      updateSliderPosition();
+    }
+
+    function startHeroAutoSlide() {
+      stopHeroAutoSlide();
+      heroAutoTimer = setInterval(() => {
+        if (!document.getElementById("mainStorefrontView").classList.contains("hidden")) {
+          stepHeroSlide(1); // Right-to-left swipe every 3 seconds
+        }
+      }, 3000);
+    }
+
+    function stopHeroAutoSlide() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+    }
+
+    function pauseHeroAutoSlide() { stopHeroAutoSlide(); }
+    function resumeHeroAutoSlide() { startHeroAutoSlide(); }
+
+    // =========================================================================
+    // DIRECT FACEBOOK VIDEO AD PRODUCT LANDING (`?product=slug`)
+    // =========================================================================
+    function checkProductQueryParam() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("product");
+      if (slug) {
+        openProductLanding(slug, false);
+      }
+    }
+
+    function openProductLanding(slugOrId, pushUrl = true) {
+      const product = storeState.products.find(p => p.slug === slugOrId || p.id === slugOrId);
+      if (!product) return;
+
+      directPromoUsed = false;
+
+      if (pushUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("product", product.slug);
+          window.history.pushState({}, "", url);
+        } catch (e) {}
+      }
+
+      document.getElementById("mainStorefrontView").classList.add("hidden");
+      const view = document.getElementById("fbProductLandingView");
+      view.classList.remove("hidden");
+
+      const discountPct = product.oldPrice && product.oldPrice > product.price
+        ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+        : 0;
+      const specList = (product.specs || "").split("•").map(s => s.trim()).filter(Boolean);
+
+      document.getElementById("fbProductLandingBody").innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          <!-- Left 6 Cols: Product Visual & Specifications -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="relative rounded-3xl overflow-hidden bg-obsidian border border-zinc-200 aspect-[4/3] shadow-2xl">
+              ${renderVisualAsset(product)}
+              ${discountPct > 0 ? `<span class="absolute top-4 right-4 px-3.5 py-1.5 rounded-xl bg-red-600 text-white text-xs font-extrabold shadow">SAVE ${discountPct}%</span>` : ""}
+              ${product.badge ? `<span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-obsidian/90 border border-gold-500/60 text-gold-300 text-xs font-monoTech font-bold uppercase">${escapeHtml(product.badge)}</span>` : ""}
+            </div>
+
+            <div class="bg-white text-obsidian border border-zinc-200 rounded-3xl p-6 space-y-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-monoTech font-bold uppercase tracking-widest text-gold-600">${escapeHtml(product.category)}</span>
+                <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                  <i class="fa-solid fa-fire text-amber-600 mr-1"></i>In Stock (${product.stock || 15} units left)
+                </span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian leading-tight">
+                ${escapeHtml(product.name)}
+              </h1>
+              ${product.banglaTitle ? `<p class="font-bangla text-base sm:text-lg font-semibold text-zinc-700">${escapeHtml(product.banglaTitle)}</p>` : ""}
+
+              <div class="flex items-baseline gap-3 pt-1">
+                <span class="font-monoTech text-3xl sm:text-4xl font-bold text-obsidian">৳${product.price.toLocaleString()}</span>
+                ${product.oldPrice ? `<span class="font-monoTech text-base text-zinc-400 line-through">৳${product.oldPrice.toLocaleString()}</span>` : ""}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-2">
+                <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 text-center">
+                  <i class="fa-solid fa-hand-holding-dollar text-gold-600 text-sm"></i>
+                  <p class="text-[11px] font-bold mt-1 font-bangla">ক্যাশ অন ডেলিভারি</p>
+                </div>
+                <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 text-center">
+                  <i class="fa-solid fa-box-open text-gold-600 text-sm"></i>
+                  <p class="text-[11px] font-bold mt-1 font-bangla">চেক করে রিসিভ</p>
+                </div>
+                <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 text-center">
+                  <i class="fa-solid fa-rotate text-gold-600 text-sm"></i>
+                  <p class="text-[11px] font-bold mt-1">7-Day Warranty</p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-zinc-200 space-y-2">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Product Features &amp; Specs:</p>
+                <ul class="space-y-2 text-sm text-zinc-700">
+                  ${specList.map(item => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-gold-600 mt-1"></i><span>${escapeHtml(item)}</span></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: Embedded 1-Step Cash on Delivery Form -->
+          <div class="lg:col-span-6">
+            <div class="bg-white text-obsidian border-2 border-obsidian rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+              <div class="border-b border-zinc-200 pb-4">
+                <span class="px-3 py-1 rounded-full bg-obsidian text-gold-400 text-[11px] font-monoTech font-bold uppercase tracking-wider">
+                  1-STEP DIRECT COD CHECKOUT
+                </span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-obsidian mt-2 font-bangla">
+                  অর্ডার কনফার্ম করতে নিচের ফর্মটি পূরণ করুন
+                </h2>
+                <p class="text-xs text-zinc-500 font-bangla mt-0.5">সঠিক নাম, মোবাইল নাম্বার ও ঠিকানা দিয়ে সরাসরি অর্ডার করুন। মেসেজ করার প্রয়োজন নেই।</p>
+              </div>
+
+              <!-- Quantity Selector -->
+              <div class="flex items-center justify-between bg-zinc-50 border border-zinc-200 rounded-2xl p-3.5">
+                <div>
+                  <p class="text-xs font-bold text-zinc-500 uppercase">Quantity (পরিমাণ)</p>
+                  <p class="text-sm font-monoTech font-bold text-obsidian mt-0.5">৳${product.price.toLocaleString()} / unit</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" onclick="adjustDirectQty(-1, ${product.price})" class="w-9 h-9 rounded-xl bg-white border border-zinc-300 hover:bg-zinc-100 font-extrabold text-base">-</button>
+                  <span id="directQtyValue" class="font-monoTech font-bold text-lg w-6 text-center">1</span>
+                  <button type="button" onclick="adjustDirectQty(1, ${product.price})" class="w-9 h-9 rounded-xl bg-obsidian text-white font-extrabold text-base">+</button>
+                </div>
+              </div>
+
+              <!-- Customer Information -->
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Full Name (আপনার নাম) *</label>
+                  <input type="text" id="directCustName" placeholder="আপনার সম্পূর্ণ নাম লিখুন..." class="w-full bg-zinc-50 border border-zinc-300 focus:border-obsidian rounded-xl px-4 py-3 text-sm outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Mobile Number (১১ ডিজিটের মোবাইল নাম্বার) *</label>
+                  <input type="tel" id="directCustPhone" maxlength="11" placeholder="01XXXXXXXXX" class="w-full bg-zinc-50 border border-zinc-300 focus:border-obsidian rounded-xl px-4 py-3 text-sm font-monoTech outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Delivery Area (ডেলিভারি এলাকা) *</label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="directZoneRadio" value="inside" checked onchange="recalculateDirectBill(${product.price})" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border-2 border-zinc-200 peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-white transition text-center">
+                        <p class="text-xs font-bold font-bangla">ঢাকার ভিতরে</p>
+                        <p class="text-xs font-monoTech font-bold text-gold-500 mt-0.5">৳${storeState.config.insideFee}</p>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="directZoneRadio" value="outside" onchange="recalculateDirectBill(${product.price})" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border-2 border-zinc-200 peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-white transition text-center">
+                        <p class="text-xs font-bold font-bangla">ঢাকার বাইরে</p>
+                        <p class="text-xs font-monoTech font-bold text-gold-500 mt-0.5">৳${storeState.config.outsideFee}</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Full Delivery Address (সম্পূর্ণ ঠিকানা) *</label>
+                  <textarea id="directCustAddr" rows="2" placeholder="বাসা নং, রোড নং, এলাকা, থানা ও জেলার নাম লিখুন..." class="w-full bg-zinc-50 border border-zinc-300 focus:border-obsidian rounded-xl px-4 py-3 text-sm outline-none"></textarea>
+                </div>
+
+                <!-- Promo Code -->
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Promo Code (Use <span class="font-monoTech text-gold-600">BARAKAH10</span> for 10% OFF)</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="directPromoField" placeholder="BARAKAH10" class="flex-1 bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-monoTech uppercase outline-none" />
+                    <button type="button" onclick="applyDirectPromoCode(${product.price})" class="px-4 py-2 rounded-xl bg-zinc-900 text-gold-400 font-bold text-xs">
+                      Apply
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Order Bill -->
+              <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-2 text-sm">
+                <div class="flex justify-between text-zinc-600">
+                  <span>Product Subtotal</span>
+                  <span class="font-monoTech font-bold text-obsidian">৳<span id="directSubText">${product.price.toLocaleString()}</span></span>
+                </div>
+                <div id="directPromoRow" class="hidden flex justify-between text-emerald-600 font-bold">
+                  <span>Promo Discount (10%)</span>
+                  <span class="font-monoTech">-৳<span id="directPromoAmt">0</span></span>
+                </div>
+                <div class="flex justify-between text-zinc-600">
+                  <span>Delivery Charge</span>
+                  <span class="font-monoTech font-bold text-obsidian">৳<span id="directFeeText">${storeState.config.insideFee}</span></span>
+                </div>
+                <div class="flex justify-between font-extrabold text-lg text-obsidian pt-2 border-t border-zinc-200">
+                  <span>Total Payable (COD)</span>
+                  <span class="font-monoTech">৳<span id="directGrandText">${(product.price + Number(storeState.config.insideFee)).toLocaleString()}</span></span>
+                </div>
+              </div>
+
+              <!-- Glazed Confirm Order Button -->
+              <button
+                type="button"
+                onclick="submitDirectCodOrder('${product.id}')"
+                class="glazed-cta w-full py-4 rounded-xl bg-obsidian hover:bg-zinc-800 text-white font-extrabold text-sm sm:text-base shadow-xl transition flex items-center justify-center gap-2.5"
+              >
+                <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+                <span class="font-bangla">অর্ডার কনফার্ম করুন — ৳<span id="directBtnTotal">${(product.price + Number(storeState.config.insideFee)).toLocaleString()}</span></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitProductLanding(e) {
+      if (e) e.preventDefault();
+      document.getElementById("fbProductLandingView").classList.add("hidden");
+      document.getElementById("mainStorefrontView").classList.remove("hidden");
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("product");
+        window.history.pushState({}, "", url);
+      } catch (err) {}
+    }
+
+    function adjustDirectQty(delta, unitPrice) {
+      const el = document.getElementById("directQtyValue");
+      let q = parseInt(el.textContent, 10) + delta;
+      if (q < 1) q = 1;
+      el.textContent = q;
+      recalculateDirectBill(unitPrice);
+    }
+
+    function applyDirectPromoCode(unitPrice) {
+      const code = document.getElementById("directPromoField").value.trim().toUpperCase();
+      if (code === "BARAKAH10") {
+        directPromoUsed = true;
+        recalculateDirectBill(unitPrice);
+        showToast("Promo code BARAKAH10 applied (10% OFF)!");
+      } else {
+        showToast("Invalid code. Try BARAKAH10 for 10% OFF.");
+      }
+    }
+
+    function recalculateDirectBill(unitPrice) {
+      const qty = parseInt(document.getElementById("directQtyValue").textContent, 10) || 1;
+      const zone = document.querySelector('input[name="directZoneRadio"]:checked')?.value || "inside";
+      const fee = zone === "inside" ? Number(storeState.config.insideFee) : Number(storeState.config.outsideFee);
+      const sub = unitPrice * qty;
+      const discount = directPromoUsed ? Math.round(sub * 0.1) : 0;
+      const total = sub - discount + fee;
+
+      document.getElementById("directSubText").textContent = sub.toLocaleString();
+      const promoRow = document.getElementById("directPromoRow");
+      if (discount > 0) {
+        promoRow.classList.remove("hidden");
+        document.getElementById("directPromoAmt").textContent = discount.toLocaleString();
+      } else {
+        promoRow.classList.add("hidden");
+      }
+      document.getElementById("directFeeText").textContent = fee.toLocaleString();
+      document.getElementById("directGrandText").textContent = total.toLocaleString();
+      document.getElementById("directBtnTotal").textContent = total.toLocaleString();
+    }
+
+    function submitDirectCodOrder(prodId) {
+      const product = storeState.products.find(p => p.id === prodId);
+      if (!product) return;
+
+      const name = document.getElementById("directCustName").value.trim();
+      const phone = document.getElementById("directCustPhone").value.trim();
+      const address = document.getElementById("directCustAddr").value.trim();
+      const qty = parseInt(document.getElementById("directQtyValue").textContent, 10) || 1;
+      const zone = document.querySelector('input[name="directZoneRadio"]:checked')?.value || "inside";
+
+      if (!name || !address) {
+        showToast("অনুগ্রহ করে আপনার নাম ও সম্পূর্ণ ঠিকানা লিখুন!");
+        return;
+      }
+      if (!/^01\d{9}$/.test(phone)) {
+        showToast("সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন (01XXXXXXXXX)");
+        return;
+      }
+
+      const fee = zone === "inside" ? Number(storeState.config.insideFee) : Number(storeState.config.outsideFee);
+      const sub = product.price * qty;
+      const discount = directPromoUsed ? Math.round(sub * 0.1) : 0;
+      const total = sub - discount + fee;
+
+      recordCustomerOrder({
+        customerName: name,
+        phone,
+        address,
+        zone: zone === "inside" ? "Inside Dhaka" : "Outside Dhaka",
+        items: [{ name: product.name, qty, price: product.price }],
+        discount,
+        deliveryFee: fee,
+        total
+      });
+    }
+
+    // =========================================================================
+    // RECORD ORDER, THERMAL INVOICE & GOOGLE SHEET WEBHOOK SYNC
+    // =========================================================================
+    function recordCustomerOrder(data) {
+      const orderId = "TB-" + Math.floor(1000 + Math.random() * 9000);
+      const dateStr = new Date().toLocaleString("en-BD", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      const itemsSummary = data.items.map(i => `${i.name} (x${i.qty})`).join(", ");
+
+      const orderObj = {
+        orderId,
+        date: dateStr,
+        customerName: data.customerName,
+        phone: data.phone,
+        address: data.address,
+        zone: data.zone,
+        items: data.items,
+        itemsSummary,
+        discount: data.discount || 0,
+        deliveryFee: data.deliveryFee,
+        total: data.total,
+        status: "Pending"
+      };
+
+      allOrders.unshift(orderObj);
+      saveOrdersToLocal();
+
+      if (storeState.config.webhookUrl && storeState.config.webhookUrl.trim() !== "") {
+        fetch(storeState.config.webhookUrl.trim(), {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderObj)
+        }).catch(() => {});
+      }
+
+      openThermalInvoiceModal(orderObj);
+    }
+
+    function openThermalInvoiceModal(order) {
+      const itemLines = order.items.map(i => `${i.name} x${i.qty} = ৳${(i.price * i.qty).toLocaleString()}`).join("\n");
+      document.getElementById("thermalReceiptArea").innerHTML = `
+        <div class="border-b border-dashed border-zinc-400 pb-2 mb-2 text-center">
+          <strong class="text-sm uppercase">${escapeHtml(storeState.config.brandName)}</strong>
+          <p class="text-[10px]">${escapeHtml(storeState.config.tagline)}</p>
+          <p class="text-[10px]">Hotline: ${escapeHtml(storeState.config.hotline)}</p>
+        </div>
+        <div class="flex justify-between">
+          <span><strong>Order:</strong> #${order.orderId}</span>
+          <span>${order.date}</span>
+        </div>
+        <p><strong>Customer:</strong> ${escapeHtml(order.customerName)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(order.phone)}</p>
+        <p><strong>Address:</strong> ${escapeHtml(order.address)} (${order.zone})</p>
+        <div class="border-t border-b border-dashed border-zinc-400 py-2 my-2 whitespace-pre-line">${escapeHtml(itemLines)}</div>
+        ${order.discount > 0 ? `<p><strong>Promo Discount:</strong> -৳${order.discount}</p>` : ""}
+        <p><strong>Delivery Fee:</strong> ৳${order.deliveryFee}</p>
+        <p class="text-sm font-bold pt-1">COD PAYABLE: ৳${order.total.toLocaleString()}</p>
+      `;
+      document.getElementById("orderConfirmedModal").classList.remove("hidden");
+    }
+
+    function closeOrderConfirmedModal() {
+      document.getElementById("orderConfirmedModal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // CATALOG GRID, SCROLL REVEAL & 3D CARD HOVER PHYSICS
+    // =========================================================================
+    function renderCategoryFilters() {
+      const cats = ["All", ...new Set(storeState.products.map(p => p.category))];
+      document.getElementById("categoryTabsBar").innerHTML = cats.map(cat => {
+        const isCurrent = activeCategory === cat;
+        return `
+          <button
+            onclick="selectCatalogCategory('${escapeHtml(cat)}')"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              isCurrent
+                ? "bg-obsidian text-gold-400 border border-gold-500/60 shadow-md"
+                : "bg-white text-zinc-700 border border-zinc-300 hover:border-obsidian"
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderProductCatalog() {
+      const container = document.getElementById("productsGridContainer");
+      const emptyBox = document.getElementById("noProductsMessage");
+
+      let filtered = storeState.products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const q = searchTerm.toLowerCase().trim();
+        const matchQuery = !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.banglaTitle && p.banglaTitle.toLowerCase().includes(q)) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (sortMode === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sortMode === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+
+      container.innerHTML = filtered.map(p => {
+        const discount = p.oldPrice && p.oldPrice > p.price
+          ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)
+          : 0;
+
+        return `
+          <article class="product-surface reveal-node rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div onclick="openProductLanding('${p.slug}')" class="cursor-pointer relative aspect-[4/3] bg-obsidian overflow-hidden group">
+                ${renderVisualAsset(p, "w-full h-full object-cover group-hover:scale-105 transition duration-500")}
+                ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/90 border border-gold-500/50 text-gold-300 text-[10px] font-monoTech font-bold uppercase">${escapeHtml(p.badge)}</span>` : ""}
+                ${discount > 0 ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-monoTech font-bold">-${discount}%</span>` : ""}
+              </div>
+
+              <div class="p-5">
+                <span class="text-[11px] font-monoTech font-bold uppercase tracking-wider text-gold-600">${escapeHtml(p.category)}</span>
+                <h3 onclick="openProductLanding('${p.slug}')" class="cursor-pointer font-display font-bold text-base sm:text-lg leading-snug mt-1 hover:text-gold-600 transition line-clamp-2">
+                  ${escapeHtml(p.name)}
+                </h3>
+                ${p.banglaTitle ? `<p class="font-bangla text-xs opacity-70 mt-1 line-clamp-1">${escapeHtml(p.banglaTitle)}</p>` : ""}
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-zinc-200/60 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="font-monoTech text-2xl font-bold">৳${p.price.toLocaleString()}</span>
+                  ${p.oldPrice ? `<span class="font-monoTech text-xs opacity-50 line-through ml-1.5">৳${p.oldPrice.toLocaleString()}</span>` : ""}
+                </div>
+                <button onclick="copyFbCampaignLink('${p.slug}')" class="text-[11px] font-bold opacity-75 hover:opacity-100 flex items-center gap-1" title="Copy Direct FB Video Ad Link">
+                  <i class="fa-solid fa-link text-gold-600"></i> FB Ad Link
+                </button>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2">
+                <button onclick="addToShoppingBag('${p.id}')" class="col-span-2 py-2.5 rounded-xl border border-zinc-300 hover:border-gold-500 font-bold text-xs flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-bag-shopping"></i> Bag
+                </button>
+                <button onclick="openProductLanding('${p.slug}')" class="glazed-cta col-span-3 py-2.5 rounded-xl bg-obsidian hover:bg-zinc-800 text-white font-extrabold text-xs sm:text-sm transition font-bangla border border-gold-500/30">
+                  ${escapeHtml(storeState.config.orderBtnText)}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      setupScrollReveal();
+      setupCardTiltEffects();
+    }
+
+    function selectCatalogCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderProductCatalog();
+    }
+
+    function onSearchCatalog(val) {
+      searchTerm = val;
+      document.getElementById("desktopSearchInput").value = val;
+      document.getElementById("mobileSearchInput").value = val;
+      renderProductCatalog();
+    }
+
+    function onSortCatalog(val) {
+      sortMode = val;
+      renderProductCatalog();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      onSearchCatalog("");
+      renderCategoryFilters();
+    }
+
+    function copyFbCampaignLink(slug) {
+      const url = new URL(window.location.href);
+      url.search = `?product=${slug}`;
+      const fullLink = url.toString();
+
+      const temp = document.createElement("textarea");
+      temp.value = fullLink;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+
+      showToast(`Copied FB Video Ad URL: ?product=${slug}`);
+    }
+
+    let revealObserver = null;
+    function setupScrollReveal() {
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("is-visible"), idx * 50);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll(".reveal-node").forEach(el => revealObserver.observe(el));
+    }
+
+    function setupCardTiltEffects() {
+      document.querySelectorAll(".product-surface").forEach(card => {
+        card.onmousemove = (e) => {
+          if (document.body.getAttribute("data-card-hover") !== "tilt") return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+        };
+        card.onmouseleave = () => { card.style.transform = ""; };
+      });
+    }
+
+    // =========================================================================
+    // SLIDE-OVER SHOPPING BAG DRAWER
+    // =========================================================================
+    function addToShoppingBag(prodId) {
+      const p = storeState.products.find(x => x.id === prodId);
+      if (!p) return;
+      const existing = bagItems.find(x => x.id === prodId);
+      if (existing) existing.qty += 1;
+      else bagItems.push({ ...p, qty: 1 });
+      renderBagContents();
+      showToast(`Added "${p.name.slice(0, 22)}..." to bag`);
+    }
+
+    function updateBagItemQty(prodId, delta) {
+      const item = bagItems.find(x => x.id === prodId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) bagItems = bagItems.filter(x => x.id !== prodId);
+      renderBagContents();
+    }
+
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartSlidePanel");
+      if (open) {
+        renderBagContents();
+        backdrop.classList.remove("hidden");
+        setTimeout(() => panel.classList.remove("translate-x-full"), 10);
+      } else {
+        panel.classList.add("translate-x-full");
+        setTimeout(() => backdrop.classList.add("hidden"), 280);
+      }
+    }
+
+    function renderBagContents() {
+      const totalQty = bagItems.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("headerCartBadge").textContent = totalQty;
+      const body = document.getElementById("cartPanelBody");
+
+      if (bagItems.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <i class="fa-solid fa-bag-shopping text-4xl text-zinc-300"></i>
+            <h4 class="font-bold text-zinc-800">Your bag is empty</h4>
+            <p class="text-xs text-zinc-500">Add gadgets to place a multi-item COD order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sub = bagItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const fee = Number(storeState.config.insideFee);
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          ${bagItems.map(item => `
+            <div class="bg-white border border-zinc-200 rounded-2xl p-3 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl overflow-hidden bg-obsidian shrink-0">${renderVisualAsset(item)}</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">${escapeHtml(item.name)}</p>
+                <p class="text-xs font-monoTech font-bold text-gold-600">৳${(item.price * item.qty).toLocaleString()}</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <button onclick="updateBagItemQty('${item.id}', -1)" class="w-6 h-6 rounded bg-zinc-100 font-bold text-xs">-</button>
+                  <span class="text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateBagItemQty('${item.id}', 1)" class="w-6 h-6 rounded bg-zinc-100 font-bold text-xs">+</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 space-y-3 mt-4">
+          <h4 class="font-bold text-sm font-bangla">ক্যাশ অন ডেলিভারি তথ্য দিন</h4>
+          <input type="text" id="bagCustName" placeholder="আপনার নাম *" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
+          <input type="tel" id="bagCustPhone" maxlength="11" placeholder="মোবাইল নাম্বার (01XXXXXXXXX) *" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-monoTech outline-none" />
+          <select id="bagZoneSelect" onchange="recalcBagTotal(${sub})" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-bold outline-none">
+            <option value="inside">ঢাকার ভিতরে (৳${storeState.config.insideFee})</option>
+            <option value="outside">ঢাকার বাইরে (৳${storeState.config.outsideFee})</option>
+          </select>
+          <textarea id="bagCustAddr" rows="2" placeholder="সম্পূর্ণ ঠিকানা লিখুন *" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs outline-none"></textarea>
+          <div class="pt-2 border-t border-zinc-200 flex justify-between font-extrabold text-sm">
+            <span>Total Payable:</span>
+            <span class="font-monoTech">৳<span id="bagTotalText">${(sub + fee).toLocaleString()}</span></span>
+          </div>
+          <button onclick="submitBagCodOrder(${sub})" class="glazed-cta w-full py-3 rounded-xl bg-obsidian text-white font-extrabold text-xs sm:text-sm font-bangla">
+            অর্ডার কনফার্ম করুন
+          </button>
+        </div>
+      `;
+    }
+
+    function recalcBagTotal(sub) {
+      const zone = document.getElementById("bagZoneSelect").value;
+      const fee = zone === "inside" ? Number(storeState.config.insideFee) : Number(storeState.config.outsideFee);
+      document.getElementById("bagTotalText").textContent = (sub + fee).toLocaleString();
+    }
+
+    function submitBagCodOrder(sub) {
+      const name = document.getElementById("bagCustName").value.trim();
+      const phone = document.getElementById("bagCustPhone").value.trim();
+      const address = document.getElementById("bagCustAddr").value.trim();
+      const zone = document.getElementById("bagZoneSelect").value;
+
+      if (!name || !address || !/^01\d{9}$/.test(phone)) {
+        showToast("সঠিক নাম, ১১ ডিজিটের মোবাইল নাম্বার ও ঠিকানা দিন!");
+        return;
+      }
+
+      const fee = zone === "inside" ? Number(storeState.config.insideFee) : Number(storeState.config.outsideFee);
+      const itemsCopy = bagItems.map(i => ({ name: i.name, qty: i.qty, price: i.price }));
+      bagItems = [];
+      toggleCartDrawer(false);
+
+      recordCustomerOrder({
+        customerName: name,
+        phone,
+        address,
+        zone: zone === "inside" ? "Inside Dhaka" : "Outside Dhaka",
+        items: itemsCopy,
+        deliveryFee: fee,
+        total: sub + fee
+      });
+    }
+
+    // =========================================================================
+    // ORDERS MANAGEMENT DASHBOARD
+    // =========================================================================
+    function openOrdersModal() {
+      renderOrdersTable();
+      document.getElementById("ordersDashboardModal").classList.remove("hidden");
+    }
+
+    function closeOrdersModal() {
+      document.getElementById("ordersDashboardModal").classList.add("hidden");
+    }
+
+    function renderOrdersTable() {
+      const q = (document.getElementById("ordersFilterInput")?.value || "").toLowerCase().trim();
+      const list = allOrders.filter(o =>
+        !q ||
+        o.orderId.toLowerCase().includes(q) ||
+        o.customerName.toLowerCase().includes(q) ||
+        o.phone.includes(q) ||
+        o.itemsSummary.toLowerCase().includes(q)
+      );
+
+      document.getElementById("statTotalOrders").textContent = allOrders.length;
+      document.getElementById("statPendingOrders").textContent = allOrders.filter(o => o.status === "Pending").length;
+      document.getElementById("statConfirmedOrders").textContent = allOrders.filter(o => ["Confirmed", "Shipped", "Delivered"].includes(o.status)).length;
+      const rev = allOrders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total), 0);
+      document.getElementById("statTotalRevenue").textContent = rev.toLocaleString();
+
+      const tbody = document.getElementById("ordersTableBody");
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-zinc-400">No customer orders yet. Orders submitted on your FB Video Ad Landing Page or Storefront appear here automatically!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(o => `
+        <tr class="hover:bg-zinc-50">
+          <td class="py-3 px-4">
+            <span class="font-monoTech font-bold text-obsidian">#${escapeHtml(o.orderId)}</span>
+            <span class="block text-[10px] text-zinc-400">${escapeHtml(o.date)}</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="font-bold block">${escapeHtml(o.customerName)}</span>
+            <a href="tel:${escapeHtml(o.phone)}" class="text-blue-600 font-monoTech font-bold hover:underline">${escapeHtml(o.phone)}</a>
+          </td>
+          <td class="py-3 px-4 max-w-[220px]">
+            <span class="font-semibold line-clamp-2">${escapeHtml(o.itemsSummary)}</span>
+          </td>
+          <td class="py-3 px-4 max-w-[200px]">
+            <span class="block line-clamp-2">${escapeHtml(o.address)}</span>
+            <span class="text-[10px] font-bold text-zinc-500">${escapeHtml(o.zone)}</span>
+          </td>
+          <td class="py-3 px-4 font-monoTech font-bold">৳${Number(o.total).toLocaleString()}</td>
+          <td class="py-3 px-4">
+            <select onchange="changeOrderStatus('${o.orderId}', this.value)" class="border border-zinc-300 rounded-lg px-2 py-1 text-xs font-bold bg-white">
+              ${["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"].map(st =>
+                `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="printExistingOrder('${o.orderId}')" class="px-2.5 py-1.5 rounded-lg bg-obsidian text-gold-400 font-bold text-[11px]">
+              <i class="fa-solid fa-print"></i> Print
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function changeOrderStatus(orderId, newStatus) {
+      const ord = allOrders.find(o => o.orderId === orderId);
+      if (ord) {
+        ord.status = newStatus;
+        saveOrdersToLocal();
+        renderOrdersTable();
+        showToast(`Order #${orderId} marked as ${newStatus}`);
+      }
+    }
+
+    function printExistingOrder(orderId) {
+      const ord = allOrders.find(o => o.orderId === orderId);
+      if (ord) openThermalInvoiceModal(ord);
+    }
+
+    function exportOrdersToCSV() {
+      if (allOrders.length === 0) {
+        showToast("No orders to export.");
+        return;
+      }
+      const headers = ["Order ID", "Date", "Customer Name", "Phone", "Address", "Zone", "Products", "Total COD", "Status"];
+      const rows = allOrders.map(o => [
+        o.orderId, o.date, o.customerName, o.phone, o.address, o.zone, o.itemsSummary, o.total, o.status
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `TechBarakahBD_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAllStoredOrders() {
+      allOrders = [];
+      saveOrdersToLocal();
+      renderOrdersTable();
+      showToast("All orders cleared.");
+    }
+
+    // =========================================================================
+    // CONTROL STUDIO (SLIDER, PRODUCTS, THEME, ANIMATIONS, GOOGLE SHEET & EXPORT)
+    // =========================================================================
+    function openControlStudio(tab = "slider") {
+      closeOrdersModal();
+      switchStudioTab(tab);
+      renderStudioSlidesList();
+      renderStudioProductsList();
+      populateStudioSettingsFields();
+      document.getElementById("controlStudioModal").classList.remove("hidden");
+    }
+
+    function closeControlStudio() {
+      document.getElementById("controlStudioModal").classList.add("hidden");
+    }
+
+    function switchStudioTab(tab) {
+      const tabs = ["slider", "products", "appearance", "sync"];
+      tabs.forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("studioPanel" + cap).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("studioTab" + cap);
+        btn.className = t === tab
+          ? "py-3.5 border-b-2 border-obsidian text-obsidian whitespace-nowrap"
+          : "py-3.5 border-b-2 border-transparent text-zinc-500 hover:text-obsidian whitespace-nowrap";
+      });
+    }
+
+    function handleImageUpload(event, targetInputId, maxWidth) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById(targetInputId).value = canvas.toDataURL("image/jpeg", 0.85);
+          showToast("Image uploaded & optimized!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Hero Slide CRUD
+    function renderStudioSlidesList() {
+      const box = document.getElementById("studioSlidesList");
+      box.innerHTML = storeState.slides.map(s => `
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-24 h-14 rounded-xl overflow-hidden bg-obsidian shrink-0">${renderVisualAsset(s)}</div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-monoTech font-bold uppercase text-gold-600">${escapeHtml(s.badge || "SLIDE")}</span>
+              <h5 class="text-sm font-bold truncate">${escapeHtml(s.title)}</h5>
+              <p class="text-[11px] text-zinc-500 truncate">Target: ?product=${escapeHtml(s.targetSlug)}</p>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t border-zinc-100">
+            <button onclick="editHeroSlide('${s.id}')" class="px-3 py-1 rounded-lg bg-obsidian text-white font-bold text-xs">Edit</button>
+            <button onclick="deleteHeroSlide('${s.id}')" class="px-3 py-1 rounded-lg bg-red-50 text-red-600 font-bold text-xs">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveHeroSlide() {
+      const id = document.getElementById("editSlideId").value;
+      const badge = document.getElementById("inpSlideBadge").value.trim();
+      const title = document.getElementById("inpSlideTitle").value.trim();
+      const targetSlug = document.getElementById("inpSlideTargetSlug").value.trim();
+      const subtitle = document.getElementById("inpSlideSubtitle").value.trim();
+      const ctaText = document.getElementById("inpSlideCta").value.trim() || storeState.config.orderBtnText;
+      const image = document.getElementById("inpSlideImage").value.trim();
+
+      if (!title) {
+        showToast("Please enter a slide headline.");
+        return;
+      }
+
+      if (id) {
+        const idx = storeState.slides.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          storeState.slides[idx] = { ...storeState.slides[idx], badge, title, targetSlug, subtitle, ctaText, image };
+        }
+        showToast("Hero slide updated!");
+      } else {
+        storeState.slides.push({
+          id: "slide-" + Date.now(),
+          badge, title, targetSlug, subtitle, ctaText,
+          svgType: "hero-torch",
+          image
+        });
+        showToast("New hero slide added!");
+      }
+
+      saveStoreToLocal();
+      resetSlideForm();
+      renderHeroBannerSlider();
+      renderStudioSlidesList();
+    }
+
+    function editHeroSlide(id) {
+      const s = storeState.slides.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("editSlideId").value = s.id;
+      document.getElementById("inpSlideBadge").value = s.badge || "";
+      document.getElementById("inpSlideTitle").value = s.title || "";
+      document.getElementById("inpSlideTargetSlug").value = s.targetSlug || "";
+      document.getElementById("inpSlideSubtitle").value = s.subtitle || "";
+      document.getElementById("inpSlideCta").value = s.ctaText || "";
+      document.getElementById("inpSlideImage").value = s.image || "";
+      document.getElementById("slideFormHeading").textContent = "✏️ Edit Hero Slide";
+      document.getElementById("cancelSlideEditBtn").classList.remove("hidden");
+    }
+
+    function resetSlideForm() {
+      ["editSlideId", "inpSlideBadge", "inpSlideTitle", "inpSlideTargetSlug", "inpSlideSubtitle", "inpSlideCta", "inpSlideImage"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("slideFormHeading").textContent = "+ Add / Edit Landscape Hero Slide";
+      document.getElementById("cancelSlideEditBtn").classList.add("hidden");
+    }
+
+    function deleteHeroSlide(id) {
+      if (storeState.slides.length <= 1) {
+        showToast("Keep at least 1 hero slide active.");
+        return;
+      }
+      storeState.slides = storeState.slides.filter(s => s.id !== id);
+      saveStoreToLocal();
+      renderHeroBannerSlider();
+      renderStudioSlidesList();
+      showToast("Slide removed.");
+    }
+
+    // Product CRUD
+    function renderStudioProductsList() {
+      const box = document.getElementById("studioProductsList");
+      box.innerHTML = storeState.products.map(p => `
+        <div class="bg-white border border-zinc-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-xl overflow-hidden bg-obsidian shrink-0">${renderVisualAsset(p)}</div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-monoTech font-bold uppercase text-gold-600">${escapeHtml(p.category)}</span>
+              <h5 class="text-sm font-bold truncate">${escapeHtml(p.name)}</h5>
+              <p class="text-xs font-monoTech font-bold">৳${p.price} ${p.oldPrice ? `<span class="text-zinc-400 line-through font-normal">৳${p.oldPrice}</span>` : ""}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-100">
+            <div class="flex items-center gap-1.5">
+              <button onclick="copyFbCampaignLink('${p.slug}')" class="px-3 py-1.5 rounded-lg bg-gold-grad text-obsidian font-extrabold text-[11px] flex items-center gap-1">
+                <i class="fa-solid fa-copy"></i> Copy FB Ad Link
+              </button>
+              <button onclick="closeControlStudio(); openProductLanding('${p.slug}');" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 font-bold text-[11px]">
+                Preview
+              </button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="editProductItem('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-obsidian text-white font-bold text-[11px]">Edit</button>
+              <button onclick="deleteProductItem('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 font-bold text-[11px]"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveProductItem() {
+      const id = document.getElementById("editProductId").value;
+      const name = document.getElementById("inpProdName").value.trim();
+      const banglaTitle = document.getElementById("inpProdBangla").value.trim();
+      const rawSlug = document.getElementById("inpProdSlug").value.trim();
+      const slug = (rawSlug || name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || ("prod-" + Date.now());
+      const category = document.getElementById("inpProdCategory").value.trim() || "Tech Gadgets";
+      const price = Number(document.getElementById("inpProdPrice").value);
+      const oldPrice = Number(document.getElementById("inpProdOldPrice").value) || null;
+      const badge = document.getElementById("inpProdBadge").value.trim();
+      const image = document.getElementById("inpProdImage").value.trim();
+      const specs = document.getElementById("inpProdSpecs").value.trim();
+
+      if (!name || !price) {
+        showToast("Please enter Product Name & Offer Price.");
+        return;
+      }
+
+      if (id) {
+        const idx = storeState.products.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          storeState.products[idx] = { ...storeState.products[idx], name, banglaTitle, slug, category, price, oldPrice, badge, image, specs };
+        }
+        showToast("Product updated!");
+      } else {
+        storeState.products.unshift({
+          id: "prod-" + Date.now(),
+          slug, name, banglaTitle, category, badge, price, oldPrice, stock: 20,
+          svgType: "t900-torch", image, specs
+        });
+        showToast("New product added!");
+      }
+
+      saveStoreToLocal();
+      resetProductForm();
+      renderCategoryFilters();
+      renderProductCatalog();
+      renderStudioProductsList();
+    }
+
+    function editProductItem(id) {
+      const p = storeState.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("inpProdName").value = p.name;
+      document.getElementById("inpProdBangla").value = p.banglaTitle || "";
+      document.getElementById("inpProdSlug").value = p.slug;
+      document.getElementById("inpProdCategory").value = p.category;
+      document.getElementById("inpProdPrice").value = p.price;
+      document.getElementById("inpProdOldPrice").value = p.oldPrice || "";
+      document.getElementById("inpProdBadge").value = p.badge || "";
+      document.getElementById("inpProdImage").value = p.image || "";
+      document.getElementById("inpProdSpecs").value = p.specs || "";
+      document.getElementById("prodFormHeading").textContent = "✏️ Edit Product";
+      document.getElementById("cancelProdEditBtn").classList.remove("hidden");
+    }
+
+    function resetProductForm() {
+      ["editProductId", "inpProdName", "inpProdBangla", "inpProdSlug", "inpProdCategory", "inpProdPrice", "inpProdOldPrice", "inpProdBadge", "inpProdImage", "inpProdSpecs"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("prodFormHeading").textContent = "+ Add / Edit Product";
+      document.getElementById("cancelProdEditBtn").classList.add("hidden");
+    }
+
+    function deleteProductItem(id) {
+      storeState.products = storeState.products.filter(p => p.id !== id);
+      saveStoreToLocal();
+      renderCategoryFilters();
+      renderProductCatalog();
+      renderStudioProductsList();
+      showToast("Product deleted.");
+    }
+
+    // Appearance, Theme & Animations Settings
+    function populateStudioSettingsFields() {
+      const c = storeState.config;
+      document.getElementById("cfgBrandName").value = c.brandName;
+      document.getElementById("cfgTagline").value = c.tagline;
+      document.getElementById("cfgInsideFee").value = c.insideFee;
+      document.getElementById("cfgOutsideFee").value = c.outsideFee;
+      document.getElementById("cfgHotline").value = c.hotline;
+      document.getElementById("cfgFbUrl").value = c.fbUrl;
+      document.getElementById("cfgLogoUrl").value = c.logoUrl || "";
+      document.getElementById("cfgCatalogHeading").value = c.catalogHeading;
+      document.getElementById("cfgOrderBtnText").value = c.orderBtnText;
+      document.getElementById("cfgThemeMode").value = c.themeMode || "bw-split";
+      document.getElementById("cfgGlazeMode").value = c.glazeMode || "pulse";
+      document.getElementById("cfgGlazeSpeed").value = c.glazeSpeed || "2.6s";
+      document.getElementById("cfgRevealMode").value = c.revealMode || "glide";
+      document.getElementById("cfgCardHover").value = c.cardHover || "tilt";
+      document.getElementById("cfgWebhookUrl").value = c.webhookUrl || "";
+    }
+
+    function saveAppearanceAndSettings() {
+      const c = storeState.config;
+      c.brandName = document.getElementById("cfgBrandName").value.trim() || "TechBarakahBD";
+      c.tagline = document.getElementById("cfgTagline").value.trim() || "TECHNOLOGY WITH BARAKAH";
+      c.insideFee = Number(document.getElementById("cfgInsideFee").value) || 70;
+      c.outsideFee = Number(document.getElementById("cfgOutsideFee").value) || 130;
+      c.hotline = document.getElementById("cfgHotline").value.trim();
+      c.fbUrl = document.getElementById("cfgFbUrl").value.trim();
+      c.logoUrl = document.getElementById("cfgLogoUrl").value.trim();
+      c.catalogHeading = document.getElementById("cfgCatalogHeading").value.trim();
+      c.orderBtnText = document.getElementById("cfgOrderBtnText").value.trim() || "অর্ডার করুন / Order Now";
+      c.themeMode = document.getElementById("cfgThemeMode").value;
+      c.glazeMode = document.getElementById("cfgGlazeMode").value;
+      c.glazeSpeed = document.getElementById("cfgGlazeSpeed").value;
+      c.revealMode = document.getElementById("cfgRevealMode").value;
+      c.cardHover = document.getElementById("cfgCardHover").value;
+
+      saveStoreToLocal();
+      applyStoreAppearance();
+      renderHeroBannerSlider();
+      renderProductCatalog();
+      showToast("Theme, text & glaze animations updated!");
+    }
+
+    function saveWebhookSetting() {
+      storeState.config.webhookUrl = document.getElementById("cfgWebhookUrl").value.trim();
+      saveStoreToLocal();
+      showToast("Google Sheet Webhook URL saved!");
+    }
+
+    function copyAppsScriptCode() {
+      const text = document.getElementById("appsScriptSnippet").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Google Apps Script copied!");
+    }
+
+    // Export Self-Contained Production HTML with All User Edits Embedded
+    function downloadUpdatedHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      ["controlStudioModal", "ordersDashboardModal", "orderConfirmedModal", "fbProductLandingView"].forEach(id => {
+        const el = clone.querySelector("#" + id);
+        if (el) el.classList.add("hidden");
+      });
+      const mainView = clone.querySelector("#mainStorefrontView");
+      if (mainView) mainView.classList.remove("hidden");
+
+      const dataScript = clone.querySelector("#serializedStoreData");
+      if (dataScript) {
+        dataScript.textContent = dataScript.textContent.replace(
+          /const DEFAULT_STORE_STATE = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_STORE_STATE = ${JSON.stringify(storeState, null, 2)};`
+        );
+      }
+
+      const finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded updated index.html! Ready for Netlify Drop.");
+    }
+
+    // Helpers
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastBannerMsg").textContent = msg;
+      banner.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add("opacity-0", "translate-y-3"), 2800);
+    }
+
+    window.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        openControlStudio("slider");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyStoreAppearance();
+      renderHeroBannerSlider();
+      renderCategoryFilters();
+      renderProductCatalog();
+      startHeroAutoSlide();
+      checkProductQueryParam();
+    });
+  </script>
+</body>
+</html>
+```
